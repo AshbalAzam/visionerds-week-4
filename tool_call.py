@@ -6,11 +6,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 client = OpenAI(
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1"
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1"
 )
-model = os.getenv("GROQ_MODEL") or os.getenv("OPENROUTER_MODEL")
-
+model = os.getenv("GROQ_MODEL")
 def calculator(a, b, operation):
     if operation == "add":
         return a + b
@@ -22,7 +21,7 @@ def calculator(a, b, operation):
         return a / b
 
 def word_count(text):
-    return len(text)
+    return len(text.split())
 
 tools = [
     {
